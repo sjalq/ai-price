@@ -13,6 +13,7 @@ const ITEMS = [
   { name: 'sleep_hours',   label: 'extra hours of sleep per night'          },
   { name: 'fat_reduction', label: 'body fat % reduction'                    },
   { name: 'muscle_gain',   label: 'kg muscle mass gained'                   },
+  { name: 'btc',           label: 'BTC received'                            },
 ];
 const DOLLAR_IDX = 1;
 const K = ITEMS.length;

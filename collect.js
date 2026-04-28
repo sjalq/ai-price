@@ -15,12 +15,13 @@ const DATA_DIR = '/Users/sjalq/git/ai-price/data';
 const OUTPUT_FILE = path.join(DATA_DIR, `${RUN_ID}.json`);
 
 const ITEMS = [
-  { name: 'iq_points',     label: 'IQ points permanently added',              min: 1,   max: 20,    step: 1   },
-  { name: 'dollars',       label: 'dollars received',                          min: 100, max: 10000, step: 100 },
-  { name: 'rhr_reduction', label: 'bpm lower resting heart rate before bed',   min: 1,   max: 15,    step: 1   },
-  { name: 'sleep_hours',   label: 'extra hours of sleep per night',            min: 0.5, max: 3,     step: 0.5 },
-  { name: 'fat_reduction', label: 'body fat % reduction',                      min: 1,   max: 10,    step: 1   },
-  { name: 'muscle_gain',   label: 'kg muscle mass gained',                     min: 1,   max: 10,    step: 1   },
+  { name: 'iq_points',     label: 'IQ points permanently added',              min: 1,    max: 20,    step: 1    },
+  { name: 'dollars',       label: 'dollars received',                          min: 100,  max: 10000, step: 100  },
+  { name: 'rhr_reduction', label: 'bpm lower resting heart rate before bed',   min: 1,    max: 15,    step: 1    },
+  { name: 'sleep_hours',   label: 'extra hours of sleep per night',            min: 0.5,  max: 3,     step: 0.5  },
+  { name: 'fat_reduction', label: 'body fat % reduction',                      min: 1,    max: 10,    step: 1    },
+  { name: 'muscle_gain',   label: 'kg muscle mass gained',                     min: 1,    max: 10,    step: 1    },
+  { name: 'btc',           label: 'BTC received',                              min: 0.01, max: 0.5,   step: 0.01 },
 ];
 
 function randInRange(min, max, step) {
@@ -40,7 +41,7 @@ function generateBundles(n) {
 
 function formatBundle(bundle, idx) {
   const letter = String.fromCharCode(65 + idx);
-  return `${letter}: +${bundle.iq_points} IQ points, $${bundle.dollars}, -${bundle.rhr_reduction} bpm resting HR, +${bundle.sleep_hours}h sleep/night, -${bundle.fat_reduction}% body fat, +${bundle.muscle_gain}kg muscle`;
+  return `${letter}: +${bundle.iq_points} IQ points, $${bundle.dollars}, -${bundle.rhr_reduction} bpm resting HR, +${bundle.sleep_hours}h sleep/night, -${bundle.fat_reduction}% body fat, +${bundle.muscle_gain}kg muscle, +${bundle.btc} BTC`;
 }
 
 function buildPrompt(bundles) {
