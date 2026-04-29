@@ -4,18 +4,20 @@ const fs = require('fs');
 const path = require('path');
 
 const DATA_DIR = '/Users/sjalq/git/ai-price/data';
-const BOOTSTRAP_SAMPLES = 2000;
+const BOOTSTRAP_SAMPLES = 5000;
 
 const ITEMS = [
-  { name: 'iq_points',     label: 'IQ points permanently added'            },
-  { name: 'dollars',       label: 'dollars received'                        },
-  { name: 'rhr_reduction', label: 'bpm lower resting heart rate before bed' },
-  { name: 'sleep_hours',   label: 'extra hours of sleep per night'          },
-  { name: 'fat_reduction', label: 'body fat % reduction'                    },
-  { name: 'muscle_gain',   label: 'kg muscle mass gained'                   },
-  { name: 'btc',           label: 'BTC received'                            },
+  { name: 'gender',        label: 'gender (0=female, 1=male)'              },
+  { name: 'age',           label: 'age (years)'                            },
+  { name: 'iq',            label: 'IQ'                                     },
+  { name: 'dollars',       label: 'dollars in bank'                        },
+  { name: 'resting_hr',    label: 'resting heart rate before bed (bpm)'    },
+  { name: 'sleep_hours',   label: 'hours of sleep per night'               },
+  { name: 'body_fat',      label: 'body fat %'                             },
+  { name: 'muscle_mass',   label: 'muscle mass (kg)'                       },
+  { name: 'btc',           label: 'BTC held'                               },
 ];
-const DOLLAR_IDX = 1;
+const DOLLAR_IDX = 3;
 const K = ITEMS.length;
 
 function loadAllPairs() {
